@@ -45,7 +45,7 @@ Rules:
 
 - `name` contains 1–64 ASCII letters, digits, underscores, or hyphens.
 - The exposed name is `<resource-name>.<local-name>`.
-- `description` is at most 1,000 characters.
+- `description` is optional; the MCP spec sets no length limit. Lavender rejects only runaway strings over 65,536 characters and logs a warning above 8,192, since descriptions are sent to MCP clients on every `tools/list`.
 - `timeoutMs` is an integer from 100 to 300,000; the default is 30,000.
 - Input fields are required unless `optional: true` is set.
 
