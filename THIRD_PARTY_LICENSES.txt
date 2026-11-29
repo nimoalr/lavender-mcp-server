@@ -5,13 +5,13 @@ License identifiers are SPDX expressions taken from the installed package metada
 
 PACKAGE INDEX
 
-@hono/node-server@1.19.17	MIT	https://github.com/honojs/node-server
-@modelcontextprotocol/core@2.0.0	MIT	https://github.com/modelcontextprotocol/typescript-sdk
-@modelcontextprotocol/express@2.0.0	MIT	https://github.com/modelcontextprotocol/typescript-sdk
-@modelcontextprotocol/node@2.0.0	MIT	https://github.com/modelcontextprotocol/typescript-sdk
-@modelcontextprotocol/server@2.0.0	MIT	https://github.com/modelcontextprotocol/typescript-sdk
+@hono/node-server@2.1.11	MIT	https://github.com/honojs/node-server
+@modelcontextprotocol/core@2.4.0	Apache-2.0	https://github.com/modelcontextprotocol/typescript-sdk
+@modelcontextprotocol/express@2.0.2	Apache-2.0	https://github.com/modelcontextprotocol/typescript-sdk
+@modelcontextprotocol/node@2.1.2	Apache-2.0	https://github.com/modelcontextprotocol/typescript-sdk
+@modelcontextprotocol/server@2.4.0	Apache-2.0	https://github.com/modelcontextprotocol/typescript-sdk
 accepts@2.0.0	MIT	jshttp/accepts
-body-parser@2.3.0	MIT	expressjs/body-parser
+body-parser@2.4.0	MIT	expressjs/body-parser
 bytes@3.1.2	MIT	visionmedia/bytes.js
 call-bind-apply-helpers@1.0.2	MIT	https://github.com/ljharb/call-bind-apply-helpers
 call-bound@1.0.4	MIT	https://github.com/ljharb/call-bound
@@ -41,7 +41,7 @@ get-proto@1.0.1	MIT	https://github.com/ljharb/get-proto
 gopd@1.2.0	MIT	https://github.com/ljharb/gopd
 has-symbols@1.1.0	MIT	git://github.com/inspect-js/has-symbols
 hasown@2.0.4	MIT	https://github.com/inspect-js/hasOwn
-hono@4.13.2	MIT	https://github.com/honojs/hono
+hono@4.13.23	MIT	https://github.com/honojs/hono
 http-errors@2.0.1	MIT	jshttp/http-errors
 iconv-lite@0.7.3	MIT	https://github.com/pillarjs/iconv-lite
 inherits@2.0.4	ISC	git://github.com/isaacs/inherits
@@ -60,8 +60,8 @@ on-finished@2.4.1	MIT	jshttp/on-finished
 once@1.4.0	ISC	git://github.com/isaacs/once
 parseurl@1.3.3	MIT	pillarjs/parseurl
 path-to-regexp@8.4.2	MIT	https://github.com/pillarjs/path-to-regexp
-proxy-addr@2.0.7	MIT	jshttp/proxy-addr
-qs@6.15.3	BSD-3-Clause	https://github.com/ljharb/qs
+proxy-addr@2.0.8	MIT	jshttp/proxy-addr
+qs@6.17.1	BSD-3-Clause	https://github.com/ljharb/qs
 range-parser@1.2.1	MIT	jshttp/range-parser
 raw-body@3.0.2	MIT	stream-utils/raw-body
 router@2.2.0	MIT	pillarjs/router
@@ -79,12 +79,12 @@ type-is@2.1.0	MIT	jshttp/type-is
 unpipe@1.0.0	MIT	stream-utils/unpipe
 vary@1.1.2	MIT	jshttp/vary
 wrappy@1.0.2	ISC	https://github.com/npm/wrappy
-zod@4.4.3	MIT	https://github.com/colinhacks/zod
+zod@4.6.7	MIT	https://github.com/colinhacks/zod
 
 LICENSE TEXTS
 
 ================================================================================
-@hono/node-server@1.19.17
+@hono/node-server@2.1.11
 SPDX-License-Identifier: MIT
 Source: https://github.com/honojs/node-server
 ================================================================================
@@ -112,8 +112,8 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 ================================================================================
-@modelcontextprotocol/core@2.0.0
-SPDX-License-Identifier: MIT
+@modelcontextprotocol/core@2.4.0
+SPDX-License-Identifier: Apache-2.0
 Source: https://github.com/modelcontextprotocol/typescript-sdk
 ================================================================================
 
@@ -335,8 +335,8 @@ CC-BY-4.0. See https://creativecommons.org/licenses/by/4.0/legalcode for
 the full license text.
 
 ================================================================================
-@modelcontextprotocol/express@2.0.0
-SPDX-License-Identifier: MIT
+@modelcontextprotocol/express@2.0.2
+SPDX-License-Identifier: Apache-2.0
 Source: https://github.com/modelcontextprotocol/typescript-sdk
 ================================================================================
 
@@ -558,8 +558,8 @@ CC-BY-4.0. See https://creativecommons.org/licenses/by/4.0/legalcode for
 the full license text.
 
 ================================================================================
-@modelcontextprotocol/node@2.0.0
-SPDX-License-Identifier: MIT
+@modelcontextprotocol/node@2.1.2
+SPDX-License-Identifier: Apache-2.0
 Source: https://github.com/modelcontextprotocol/typescript-sdk
 ================================================================================
 
@@ -781,8 +781,8 @@ CC-BY-4.0. See https://creativecommons.org/licenses/by/4.0/legalcode for
 the full license text.
 
 ================================================================================
-@modelcontextprotocol/server@2.0.0
-SPDX-License-Identifier: MIT
+@modelcontextprotocol/server@2.4.0
+SPDX-License-Identifier: Apache-2.0
 Source: https://github.com/modelcontextprotocol/typescript-sdk
 ================================================================================
 
@@ -1034,7 +1034,7 @@ TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE
 SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
 ================================================================================
-body-parser@2.3.0
+body-parser@2.4.0
 SPDX-License-Identifier: MIT
 Source: expressjs/body-parser
 ================================================================================
@@ -1894,7 +1894,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 ================================================================================
-hono@4.13.2
+hono@4.13.23
 SPDX-License-Identifier: MIT
 Source: https://github.com/honojs/hono
 ================================================================================
@@ -2412,7 +2412,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 THE SOFTWARE.
 
 ================================================================================
-proxy-addr@2.0.7
+proxy-addr@2.0.8
 SPDX-License-Identifier: MIT
 Source: jshttp/proxy-addr
 ================================================================================
@@ -2441,7 +2441,7 @@ TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE
 SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
 ================================================================================
-qs@6.15.3
+qs@6.17.1
 SPDX-License-Identifier: BSD-3-Clause
 Source: https://github.com/ljharb/qs
 ================================================================================
@@ -2955,7 +2955,7 @@ ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF OR
 IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
 
 ================================================================================
-zod@4.4.3
+zod@4.6.7
 SPDX-License-Identifier: MIT
 Source: https://github.com/colinhacks/zod
 ================================================================================
