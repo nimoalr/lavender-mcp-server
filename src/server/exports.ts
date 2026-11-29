@@ -24,6 +24,24 @@ const MIN_HANDLER_TIMEOUT_MS = 100;
 const MAX_HANDLER_TIMEOUT_MS = 300000;
 const LOCAL_TOOL_NAME = /^[A-Za-z0-9_-]{1,64}$/;
 
+/**
+ * Safety ceiling for an external tool's `description`, in characters.
+ *
+ * The MCP spec sets no length limit on a tool description ("Optional
+ * human-readable description of functionality"), so this is not a style
+ * rule. Every description is sent verbatim to MCP clients in `tools/list`
+ * and usually lands in the model's context, so the ceiling exists only to
+ * stop a runaway string (a whole file, a generated dump) from flooding
+ * clients. 64 KiB is far beyond any hand-written description.
+ */
+export const MAX_TOOL_DESCRIPTION_LENGTH = 65536;
+
+/**
+ * Descriptions longer than this are accepted but logged with a one-line
+ * warning, since they cost client context on every `tools/list`.
+ */
+export const LONG_TOOL_DESCRIPTION_WARNING_LENGTH = 8192;
+
 export interface ExternalToolDefinition {
     name: string;
     description?: string;
@@ -103,6 +121,14 @@ export function registerExports(): void {
                 throw new Error('registerTool cannot be called from lavender-mcp-server itself.');
             }
             definition = validateExternalToolDefinition(definition);
+            if (
+                definition.description !== undefined &&
+                definition.description.length > LONG_TOOL_DESCRIPTION_WARNING_LENGTH
+            ) {
+                console.warn(
+                    `^3[lavender-mcp]^7 tool ${caller}.${definition.name} has a long description (${definition.description.length} chars); it is sent to MCP clients on every tools/list.`,
+                );
+            }
             if (typeof handler !== 'function') {
                 throw new Error('registerTool requires a handler function as the second argument.');
             }
@@ -229,9 +255,12 @@ export function validateExternalToolDefinition(value: unknown): ExternalToolDefi
     }
     if (
         definition.description !== undefined &&
-        (typeof definition.description !== 'string' || definition.description.length > 1000)
+        (typeof definition.description !== 'string' ||
+            definition.description.length > MAX_TOOL_DESCRIPTION_LENGTH)
     ) {
-        throw new Error('registerTool definition.description must be a string of at most 1000 characters.');
+        throw new Error(
+            `registerTool definition.description must be a string of at most ${MAX_TOOL_DESCRIPTION_LENGTH} characters.`,
+        );
     }
     if (
         definition.inputSchema !== undefined &&

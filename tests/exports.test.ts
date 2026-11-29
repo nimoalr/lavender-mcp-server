@@ -1,5 +1,8 @@
 import { describe, expect, it } from 'vitest';
-import { validateExternalToolDefinition } from '../src/server/exports';
+import {
+    MAX_TOOL_DESCRIPTION_LENGTH,
+    validateExternalToolDefinition,
+} from '../src/server/exports';
 
 describe('validateExternalToolDefinition', () => {
     it('accepts a complete definition', () => {
@@ -23,6 +26,23 @@ describe('validateExternalToolDefinition', () => {
         expect(() => validateExternalToolDefinition({ name: 'valid', timeoutMs })).toThrow(
             /timeoutMs/,
         );
+    });
+
+    it.each([1001, 1083, 20000, MAX_TOOL_DESCRIPTION_LENGTH])(
+        'accepts a %s-character description',
+        (length) => {
+            const definition = { name: 'valid', description: 'x'.repeat(length) };
+            expect(validateExternalToolDefinition(definition)).toBe(definition);
+        },
+    );
+
+    it('rejects a description over the safety ceiling', () => {
+        expect(() =>
+            validateExternalToolDefinition({
+                name: 'valid',
+                description: 'x'.repeat(MAX_TOOL_DESCRIPTION_LENGTH + 1),
+            }),
+        ).toThrow(/description/);
     });
 
     it('rejects malformed optional fields', () => {
